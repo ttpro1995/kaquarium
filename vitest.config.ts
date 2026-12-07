@@ -20,9 +20,8 @@ export default defineConfig({
     // Exposes globalThis.gc so allocation probes can force a scavenge and
     // measure retained growth instead of uncollected garbage. No test
     // behaviour changes; probes call gc only when present.
-    poolOptions: {
-      forks: { execArgv: ['--expose-gc'] },
-    },
+    // (vitest 5: top-level execArgv; pool defaults to forks.)
+    execArgv: ['--expose-gc'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'lcov', 'json-summary'],
